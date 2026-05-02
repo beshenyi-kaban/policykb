@@ -1,0 +1,14 @@
+% Example policy file.
+
+role(admin,   [editor]).
+role(editor,  [viewer]).
+role(viewer,  []).
+
+permit(role(viewer), "docs/*",        [read]).
+permit(role(editor), "docs/*",        [read, write]).
+permit(role(admin),  "*",             [read, write, delete]).
+
+deny(user(bob), "docs/secret/*", [read, write], [time_between(22:00, 06:00)]).
+
+permit(role(editor), "reports/*", [read],
+       [attr(department, ==, engineering), mfa]).
